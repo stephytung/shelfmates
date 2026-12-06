@@ -874,11 +874,11 @@ addEventListener("pointerdown",()=>Sound.wake(),true);addEventListener("keydown"
    Books never overlap: when one is pulled out or turned, its projected footprint is measured
    and the books on either side slide apart by exactly that much. Pointer hit-testing uses the
    resting slots, so the row does not jitter while the pointer sweeps across it. */
-const PERSP=2200,RAD=Math.PI/180,TH_H=0,TH_O=76;
+const PERSP=2200,RAD=Math.PI/180,TH_H=0,TH_O=90;
 function Stage(stage,{k=1,caption,onDetail,mode="browse",onSelect,onMove,hint="",lean=0,gaps="auto"}){
   const scroller=stage.closest(".scroller"),plinth=stage.parentElement;
   let row=null,hitF=0,turn=0,turnT=0,tilt=0,dropH=0,kids=[],openEl=null,hoverEl=null,selEl=null,pan=0,sway=0,swayT=0,raf=0,ptr=null,base=[],ex=[],pk=[],settle=0,drag=null,swallow=false,edge=0,lastX=0;
-  const pH=Math.round(100*k),pO=Math.round(44*k),padH=0,padO=2,PAD=Math.round((mode==="edit"?44:180)*k),SW=reduce||mode!=="browse"?0:Math.round(26*k);
+  const pH=Math.round(100*k),pO=Math.round(44*k),padH=0,padO=Math.round(10*k),PAD=Math.round((mode==="edit"?44:180)*k),SW=reduce||mode!=="browse"?0:Math.round(26*k);
   const origin=()=>scroller.scrollLeft+scroller.clientWidth/2-plinth.offsetLeft;
   const size=e=>Math.max(0,Math.min(1,(e._t/k-18)/50)); /* 0 thin … 1 thick, sets the pitch of its sound */
   /* projected left/right of a book turned by th (rad) about its front-left edge and pulled forward by p */
@@ -902,7 +902,8 @@ function Stage(stage,{k=1,caption,onDetail,mode="browse",onSelect,onMove,hint=""
       const i=kids.indexOf(e);if(i<0)return;
       const rl=e.offsetLeft+dx[i];
       /* turn relative to the line of sight, so every book shows the same amount of cover */
-      const view=Math.max(-20,Math.min(20,Math.atan((rl+e._t/2-ox)/PERSP)/RAD));let a=deg?Math.min(88,deg+view):(e._rr||0);
+      /* a book turned round shows its cover square to the viewer, flat on the floor line, wherever it stands in the row */
+      let a=deg?deg:(e._rr||0);
       if(deg)e.style.setProperty("--ry",a.toFixed(2)+"deg");
       /* the row may be turned: a book pulled out of it still comes straight toward the eye, over the place it stands in.
          A book turned round is laid out for the square row, which is where the row is heading. */
@@ -926,6 +927,8 @@ function Stage(stage,{k=1,caption,onDetail,mode="browse",onSelect,onMove,hint=""
   /* which book is under the pointer, judged by resting slots (plus the cleared space of an open one) */
   const scl=()=>stage.getBoundingClientRect().width/stage.offsetWidth||1; /* screen pixels per layout pixel */
   function hit(cx,cy){
+    /* the pulled-out book stays the one under the pointer while the pointer is over what is drawn of it, so it cannot flicker with the one behind */
+    if(hoverEl&&hoverEl!==openEl&&!hoverEl.classList.contains("away")){const q=hoverEl.querySelector(".f.spine").getBoundingClientRect();if(cx>=q.left&&cx<q.right&&cy>=q.top-6&&cy<=q.bottom+6)return hoverEl}
     const r=stage.getBoundingClientRect(),S=r.width/stage.offsetWidth||1,x=(cx-r.left)/S,ox=origin(),th=-tilt*RAD,c=Math.cos(th),s=Math.sin(th);
     /* where a point of the turned row lands on the screen */
     const px=v=>ox+(v-ox)*c*PERSP/(PERSP+(v-ox)*s);
@@ -957,7 +960,7 @@ function Stage(stage,{k=1,caption,onDetail,mode="browse",onSelect,onMove,hint=""
   const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
   function setPar(){}
   function setCap(){
-    if(!caption)return;const e=hoverEl||openEl||selEl;const key=e?e._b.t+(e===openEl):"";
+    if(!caption)return;const e=(hoverEl&&hoverEl!==openEl?hoverEl:null)||openEl||hoverEl||selEl;const key=e?e._b.t+(e===openEl):"";
     if(caption._key===key)return;const had=!!caption._key;caption._key=key;clearTimeout(caption._t);
     const put=()=>{caption.textContent="";
       if(!e){if(hint)caption.append(el("div","cap-cat"),el("p","cap-title hint",hint))}
@@ -967,7 +970,12 @@ function Stage(stage,{k=1,caption,onDetail,mode="browse",onSelect,onMove,hint=""
     if(!e){caption._t=setTimeout(()=>{caption.classList.add("swap");caption._t=setTimeout(put,reduce?0:140)},reduce?0:260);return}
     caption.classList.add("swap");caption._t=setTimeout(put,reduce?0:140);
   }
-  function setHover(e){if(e===hoverEl)return;if(hoverEl)hoverEl.classList.remove("hov");hoverEl=e;if(e){e.classList.add("hov");if(e!==openEl)Sound.tick(size(e))}layout();setCap()}
+  /* one book out at a time: resting on another book puts the turned one back first, so two are never out together */
+  let wait=null,waitT=0;
+  function setHover(e){
+    if(mode==="browse"&&openEl&&e&&e!==openEl){if(wait!==e){wait=e;clearTimeout(waitT);waitT=setTimeout(()=>{const w=wait;wait=null;if(w&&openEl&&ptr&&hit(ptr.x,ptr.y)===w){setOpen(null);setHover(w)}},220)}e=null}
+    else{wait=null;clearTimeout(waitT)}
+    if(e===hoverEl)return;if(hoverEl)hoverEl.classList.remove("hov");hoverEl=e;if(e){e.classList.add("hov");if(e!==openEl)Sound.tick(size(e))}layout();setCap()}
   function setOpen(e){
     if(openEl)openEl.classList.remove("open");
     if(e)Sound.turn(size(e));else if(openEl)Sound.back();
