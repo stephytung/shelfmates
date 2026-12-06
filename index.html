@@ -970,11 +970,10 @@ function Stage(stage,{k=1,caption,onDetail,mode="browse",onSelect,onMove,hint=""
     if(!e){caption._t=setTimeout(()=>{caption.classList.add("swap");caption._t=setTimeout(put,reduce?0:140)},reduce?0:260);return}
     caption.classList.add("swap");caption._t=setTimeout(put,reduce?0:140);
   }
-  /* one book out at a time: resting on another book puts the turned one back first, so two are never out together */
-  let wait=null,waitT=0;
+  /* one book out at a time: while a book stands turned out, the others stay where they are as the pointer crosses them,
+     so the spine you aim for never moves away. Clicking another book turns that one out instead; clicking off the books puts it back. */
   function setHover(e){
-    if(mode==="browse"&&openEl&&e&&e!==openEl){if(wait!==e){wait=e;clearTimeout(waitT);waitT=setTimeout(()=>{const w=wait;wait=null;if(w&&openEl&&ptr&&hit(ptr.x,ptr.y)===w){setOpen(null);setHover(w)}},220)}e=null}
-    else{wait=null;clearTimeout(waitT)}
+    if(mode==="browse"&&openEl&&e&&e!==openEl)e=null;
     if(e===hoverEl)return;if(hoverEl)hoverEl.classList.remove("hov");hoverEl=e;if(e){e.classList.add("hov");if(e!==openEl)Sound.tick(size(e))}layout();setCap()}
   function setOpen(e){
     if(openEl)openEl.classList.remove("open");
