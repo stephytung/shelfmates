@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry X'mas, sign the card</title>
+<meta name="claude:search" content="A paper cut-out Christmas card that a circle of friends signs together. Each visitor adds their name, an optional X handle and one line, picks a paper colour and a sticker, and their note joins a collage wall of torn paper scraps. It looks like a handmade scrapbook zine with candy colours and a gently boiling stop-motion edge.">
+<meta name="description" content="A Christmas card from Stephy. Sign it with one line for the circle.">
+<meta property="og:title" content="Merry X'mas! Come sign the card">
+<meta property="og:description" content="A paper Christmas card from Stephy. Leave your name and one line for the circle.">
+<meta property="og:image" content="https://shelfmates-alpha.vercel.app/xmas/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shelfmates-alpha.vercel.app/xmas/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, handmade; a card friends pass around, not a website.
+   IDEA: a scrapbook Christmas card: torn paper scraps glued on red card stock, each signer adds their own scrap.
+   PICTURE: a collage of a paper tree, star, gift and baubles with boiling torn edges; the signatures wall is the inside of the card.
+   COLOUR and TYPE: Christmas-red card ground, candy scraps (yellow, lime, pink, orange, lilac), deep purple ink; Archivo Black headline, Fraunces for written lines, Hanken Grotesk for names.
+   LAYOUT: card front fills the first screen (headline scraps + collage), then the inside: Stephy's note, the signing form beside a live preview scrap, then the wall. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#d9362b,#22103f);--bg2:light-dark(#c42c22,#1a0b33);
+  --ink:#2b1250;--paper:#fbf4e4;--on:light-dark(#fff6ea,#f3e9ff);
+  --yellow:#ffd23f;--lime:#b8e04a;--pink:#ff8fc2;--orange:#ff9a3c;--lilac:#c3a6ff;--white:#fbf4e4;--green:#2f8f4e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* torn scraps: three edge frames, swapped by the root class (line boil) */
+.sh{filter:drop-shadow(2px 4px 0 rgba(43,18,80,.28))}
+.scrap{background:var(--c,var(--paper));clip-path:var(--p0);position:relative}
+.f1 .scrap{clip-path:var(--p1)}.f2 .scrap{clip-path:var(--p2)}
+.scrap::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)'/%3E%3C/svg%3E")}
+
+/* front */
+.front{min-height:min(88svh,820px);display:grid;align-items:center;position:relative;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center}
+.words{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.w{display:inline-block;font:400 clamp(54px,10vw,132px)/.92 "Archivo Black",Impact,sans-serif;color:#120a1c;padding:.12em .28em .16em;letter-spacing:-.01em}
+.w1{--c:var(--yellow);transform:rotate(-3deg)}
+.w2{--c:var(--lime);transform:rotate(2deg) translateX(clamp(16px,5vw,70px))}
+.sub{margin:22px 0 0;max-width:30ch;font:400 clamp(18px,1.9vw,22px)/1.4 Fraunces,Georgia,serif;color:var(--on)}
+.sub em{font-style:italic}
+.cta{margin-top:24px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:0;cursor:pointer;
+  font:700 17px "Hanken Grotesk",sans-serif;color:var(--ink);text-decoration:none}
+.cta .scrap{position:absolute;inset:0;z-index:-1}
+.cta{position:relative;isolation:isolate}
+.cta:hover{transform:rotate(-1.5deg)}
+.cta:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.art{width:100%;aspect-ratio:6/5}
+.art svg{width:100%;height:100%;overflow:visible}
+.f0 .boil{filter:url(#b0)}.f1 .boil{filter:url(#b1)}.f2 .boil{filter:url(#b2)}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-20px;width:var(--s);height:var(--s);background:var(--white);border-radius:50%;opacity:.85;
+  animation:fall var(--d) linear var(--dl) infinite}
+@keyframes fall{to{transform:translate(var(--x),110svh) rotate(240deg)}}
+
+/* inside */
+.inside{background:var(--bg2)}
+.note{--c:var(--paper);max-width:760px;margin:0 auto clamp(36px,5vw,64px);padding:clamp(26px,4vw,44px) clamp(24px,5vw,56px);transform:rotate(-.6deg)}
+.note h2{margin:0 0 10px;font:400 clamp(30px,4vw,44px)/1.05 "Archivo Black",sans-serif;text-wrap:balance}
+.note p{margin:0 0 12px;font:400 18px/1.6 Fraunces,Georgia,serif;max-width:62ch}
+.note .by{font-style:italic;margin:0}
+.notew{position:relative;max-width:760px;margin:0 auto}.tape{position:absolute;width:110px;height:30px;background:rgba(255,240,180,.75);top:-12px;left:calc(50% - 55px);transform:rotate(-4deg);z-index:2}
+
+.signrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:clamp(40px,6vw,72px)}
+form.sign{--c:var(--paper);padding:clamp(22px,3vw,34px);display:grid;gap:14px;transform:rotate(.5deg)}
+form.sign h3{margin:0;font:400 28px/1.1 "Archivo Black",sans-serif}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+input,textarea{font:16px/1.4 "Hanken Grotesk",sans-serif;color:var(--ink);background:#fffdf6;border:2px solid var(--ink);border-radius:2px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:88px;font-family:Fraunces,Georgia,serif;font-size:17px}
+.count{font-weight:500;font-size:13px;justify-self:end;opacity:.7}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px;width:100%}
+fieldset{border:0;margin:0;padding:0}
+.sw{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--c);cursor:pointer;padding:0}
+.st{width:44px;height:44px;border:2px solid transparent;border-radius:8px;background:transparent;cursor:pointer;padding:4px}
+.st svg{width:100%;height:100%}
+[aria-pressed=true].sw{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
+[aria-pressed=true].st{border-color:var(--ink);background:#fff3c4}
+.go{justify-self:start;min-height:48px;padding:0 28px;border:0;background:var(--ink);color:#fff6ea;font:700 17px "Hanken Grotesk",sans-serif;cursor:pointer;border-radius:2px}
+.go:disabled{opacity:.45;cursor:default}
+.state{min-height:1.4em;margin:0;font-size:15px;font-weight:500}
+.prev{display:grid;justify-items:center;gap:10px}
+
+/* signature scraps */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:26px 22px;align-items:start}
+.sig{display:block;position:relative}
+.sig .scrap{padding:22px 20px 18px;transform:rotate(var(--r,0deg))}
+.sig .ic{position:absolute;width:54px;height:54px;top:-16px;right:-8px;transform:rotate(12deg);z-index:2;filter:drop-shadow(1px 2px 0 rgba(43,18,80,.25))}
+.sig p{margin:0 0 12px;font:400 18px/1.45 Fraunces,Georgia,serif;overflow-wrap:anywhere;padding-right:24px}
+.sig .nm{font:700 15px/1.3 "Hanken Grotesk",sans-serif}
+.sig .nm a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:500}
+.sig .x{position:absolute;right:6px;bottom:6px;width:36px;height:36px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer;opacity:.55;z-index:3}
+.sig .x:hover{opacity:1}
+.sig.new{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+.prev .sig{width:min(360px,100%)}.prev .sig p{font-size:20px}
+.wallhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:26px;color:var(--on)}
+.wallhead h2{margin:0;font:400 clamp(30px,4vw,44px)/1.05 "Archivo Black",sans-serif}
+.wallhead span{font:italic 400 18px Fraunces,Georgia,serif}
+.empty{color:var(--on);font:italic 400 20px Fraunces,Georgia,serif;margin:0}
+footer{padding:28px 16px 40px;text-align:center;color:var(--on);font:italic 400 16px Fraunces,Georgia,serif}
+footer a{color:inherit}
+
+@media(max-width:760px){
+  .fgrid{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:460px;margin:0 auto -10px}
+  .front{min-height:auto;padding-top:28px}
+  .signrow{grid-template-columns:minmax(0,1fr)}.prev{order:-1}
+  .two{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.sig.new{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="f0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="b0" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="7"/><feDropShadow dx="3" dy="5" stdDeviation="0" flood-color="#2b1250" flood-opacity=".28"/></filter>
+    <filter id="b1" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="7"/><feDropShadow dx="3" dy="5" stdDeviation="0" flood-color="#2b1250" flood-opacity=".28"/></filter>
+    <filter id="b2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="7"/><feDropShadow dx="3" dy="5" stdDeviation="0" flood-color="#2b1250" flood-opacity=".28"/></filter>
+    <symbol id="i-star" viewBox="0 0 60 60"><path d="M30 4l7.6 16.8 18.4 2-13.8 12.4 4 18.1L30 44l-16.2 9.3 4-18.1L4 22.8l18.4-2z" fill="#ffd23f" stroke="#2b1250" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 60 60"><path d="M30 4L44 24H37L50 42H10L23 24H16z" fill="#2f8f4e" stroke="#2b1250" stroke-width="2.5" stroke-linejoin="round"/><rect x="25" y="42" width="10" height="12" fill="#a0522d" stroke="#2b1250" stroke-width="2.5"/><circle cx="24" cy="32" r="3" fill="#ff8fc2"/><circle cx="36" cy="36" r="3" fill="#ffd23f"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 60 60"><rect x="8" y="22" width="44" height="32" fill="#ff8fc2" stroke="#2b1250" stroke-width="2.5"/><rect x="5" y="14" width="50" height="10" fill="#ff8fc2" stroke="#2b1250" stroke-width="2.5"/><rect x="26" y="14" width="8" height="40" fill="#ff9a3c" stroke="#2b1250" stroke-width="2.5"/><path d="M30 14c-6-10-16-8-12-1 2 3 8 2 12 1zm0 0c6-10 16-8 12-1-2 3-8 2-12 1z" fill="#ff9a3c" stroke="#2b1250" stroke-width="2.5"/></symbol>
+    <symbol id="i-bauble" viewBox="0 0 60 60"><rect x="24" y="6" width="12" height="9" fill="#ffd23f" stroke="#2b1250" stroke-width="2.5"/><circle cx="30" cy="35" r="20" fill="#c3a6ff" stroke="#2b1250" stroke-width="2.5"/><path d="M12 30c12 6 24 6 36 0" fill="none" stroke="#fbf4e4" stroke-width="4"/><circle cx="22" cy="40" r="3" fill="#fbf4e4"/></symbol>
+    <symbol id="i-cane" viewBox="0 0 60 60"><path d="M36 54V20a10 10 0 0 0-20 0" fill="none" stroke="#2b1250" stroke-width="13" stroke-linecap="round"/><path d="M36 54V20a10 10 0 0 0-20 0" fill="none" stroke="#fbf4e4" stroke-width="8" stroke-linecap="round"/><path d="M36 54V20a10 10 0 0 0-20 0" fill="none" stroke="#e8432e" stroke-width="8" stroke-dasharray="5 6" stroke-linecap="butt"/></symbol>
+    <symbol id="i-flake" viewBox="0 0 60 60"><g stroke="#2b1250" stroke-width="4" stroke-linecap="round" fill="none"><path d="M30 6v48M9 18l42 24M9 42l42-24"/><path d="M30 14l-6-6m6 6l6-6M30 46l-6 6m6-6l6 6" stroke-width="3"/></g><circle cx="30" cy="30" r="5" fill="#b8e04a" stroke="#2b1250" stroke-width="2.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="band front">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap fgrid">
+    <div>
+      <h1 class="words" aria-label="Merry X'mas">
+        <span class="sh"><span class="w w1 scrap" aria-hidden="true">Merry</span></span>
+        <span class="sh"><span class="w w2 scrap" aria-hidden="true">X'mas</span></span>
+      </h1>
+      <p class="sub">A card from Stephy to the people who made X feel like a living room this year. <em>Pass the pen around.</em></p>
+      <a class="cta sh" href="#sign"><span class="scrap" style="--c:var(--yellow)"></span>Sign the card</a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 600 500">
+        <g class="boil">
+          <circle cx="470" cy="120" r="88" fill="#ffd23f"/>
+          <rect x="40" y="40" width="190" height="130" fill="#c3a6ff" transform="rotate(-8 135 105)"/>
+          <path d="M300 40L420 210H370L470 340H390L500 470H100L210 340H130L230 210H180z" fill="#2f8f4e"/>
+          <path d="M300 40L360 125L300 120L250 128z" fill="#b8e04a"/>
+          <rect x="268" y="462" width="64" height="38" fill="#8a4b2a"/>
+          <path d="M300 2l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3z" fill="#ffd23f"/>
+          <circle cx="260" cy="250" r="16" fill="#ff8fc2"/><circle cx="350" cy="300" r="15" fill="#ffd23f"/>
+          <circle cx="235" cy="390" r="17" fill="#c3a6ff"/><circle cx="380" cy="410" r="16" fill="#ff9a3c"/>
+          <circle cx="310" cy="190" r="12" fill="#fbf4e4"/><circle cx="300" cy="360" r="13" fill="#fbf4e4"/>
+          <path d="M215 225q85 40 170 0M195 345q105 45 215 0" fill="none" stroke="#fbf4e4" stroke-width="7" stroke-dasharray="1 14" stroke-linecap="round"/>
+          <g transform="translate(450 360) rotate(8)"><rect x="0" y="34" width="120" height="96" fill="#ff8fc2"/><rect x="-8" y="14" width="136" height="26" fill="#ff8fc2"/><rect x="50" y="14" width="22" height="116" fill="#ff9a3c"/><path d="M60 14c-18-30-48-24-36-3 6 9 24 6 36 3zm0 0c18-30 48-24 36-3-6 9-24 6-36 3z" fill="#ff9a3c"/></g>
+          <g transform="translate(40 330) rotate(-10)"><rect x="0" y="0" width="110" height="140" fill="#fbf4e4"/><rect x="0" y="0" width="110" height="34" fill="#e8432e"/><circle cx="55" cy="80" r="30" fill="#c3a6ff"/><rect x="47" y="42" width="16" height="12" fill="#ffd23f"/></g>
+          <g transform="translate(520 210)"><path d="M0-34V34M-29-17L29 17M-29 17L29-17" stroke="#fbf4e4" stroke-width="9" stroke-linecap="round"/></g>
+          <g transform="translate(80 230) scale(.7)"><path d="M0-34V34M-29-17L29 17M-29 17L29-17" stroke="#fbf4e4" stroke-width="9" stroke-linecap="round"/></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main class="band inside" id="sign">
+  <div class="wrap">
+    <div class="sh notew"><span class="tape" aria-hidden="true"></span><article class="note scrap">
+      <h2>Dear circle,</h2>
+      <p>This year you replied, reposted, argued kindly, sent me book recs and cheered for half-finished builds. A timeline is a strange place to make friends, and somehow we did.</p>
+      <p>So this card is for all of us. Add your name and one line for the circle: a wish, a book, a thank-you, a plan for 2027. Then read what everyone else wrote.</p>
+      <p class="by">Merry Christmas, and a slow, warm end of the year. Stephy</p>
+    </article></div>
+
+    <div class="signrow">
+      <div class="sh"><form class="sign scrap" id="form" autocomplete="on">
+        <h3>Add your scrap</h3>
+        <div class="two">
+          <label>Your name<input id="nm" name="name" maxlength="40" required></label>
+          <label><span>X handle <span style="font-weight:500">(optional)</span></span><input id="hd" name="handle" maxlength="16" placeholder="@" autocapitalize="off" spellcheck="false"></label>
+        </div>
+        <label>One line for the circle<textarea id="bd" maxlength="160" required></textarea><span class="count" id="cnt">160</span></label>
+        <fieldset class="pick" id="papers"><legend>Paper</legend></fieldset>
+        <fieldset class="pick" id="stickers"><legend>Sticker</legend></fieldset>
+        <button class="go" id="go" type="submit">Sign the card</button>
+        <p class="state" id="state" role="status"></p>
+      </form></div>
+      <div class="prev" id="prev" aria-label="Preview of your scrap"></div>
+    </div>
+
+    <div class="wallhead"><h2>Signed by</h2><span id="tally"></span></div>
+    <div class="wall" id="wall"></div>
+    <p class="empty" id="empty" hidden>Nobody has signed yet. The first line is yours.</p>
+  </div>
+</main>
+<script src="/config.js"></script>
+<footer>Made with paper, glue and a little code. Follow along at <a href="https://x.com/stephy_tung">@stephy_tung</a> on X.</footer>
+
+<script>
+{
+const PAPERS = {yellow:"#ffd23f",lime:"#b8e04a",pink:"#ff8fc2",orange:"#ff9a3c",lilac:"#c3a6ff",white:"#fbf4e4"};
+const STICKERS = ["star","tree","gift","bauble","cane","flake"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* seeded random so a scrap keeps its shape between redraws */
+function rng(str){let h=2166136261;for(const c of String(str)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%10000)/10000}}
+function edge(r){const pts=[],n=14,j=()=>r()*1.6;
+  for(let i=0;i<n;i++)pts.push([i*100/n,j()]);for(let i=0;i<n;i++)pts.push([100-j(),i*100/n]);
+  for(let i=0;i<n;i++)pts.push([100-i*100/n,100-j()]);for(let i=0;i<n;i++)pts.push([j(),100-i*100/n]);
+  return"polygon("+pts.map(p=>p[0].toFixed(1)+"% "+p[1].toFixed(1)+"%").join(",")+")"}
+function tearVars(key){const r=rng(key);return`--p0:${edge(r)};--p1:${edge(r)};--p2:${edge(r)}`}
+function tear(el,key){el.setAttribute("style",(el.getAttribute("style")||"")+";"+tearVars(key))}
+document.querySelectorAll(".scrap").forEach((el,i)=>tear(el,"fixed"+i));
+
+/* line boil: three frames, about 0.42 s a loop */
+if(!reduce){let f=0;setInterval(()=>{document.body.classList.replace("f"+f,"f"+(f=(f+1)%3))},140)}
+
+/* paper snow */
+if(!reduce){const sn=$("#snow");let h="";for(let i=0;i<18;i++){const r=Math.random;h+=`<i style="left:${(r()*100).toFixed(1)}%;--s:${(5+r()*9).toFixed(0)}px;--d:${(9+r()*10).toFixed(1)}s;--dl:${(-r()*18).toFixed(1)}s;--x:${(r()*120-60).toFixed(0)}px"></i>`}sn.innerHTML=h}
+
+/* the form */
+let paper="yellow",sticker="star";
+$("#papers").insertAdjacentHTML("beforeend",Object.entries(PAPERS).map(([k,c])=>`<button type="button" class="sw" data-p="${k}" style="--c:${c}" aria-label="${k} paper" aria-pressed="${k===paper}"></button>`).join(""));
+$("#stickers").insertAdjacentHTML("beforeend",STICKERS.map(k=>`<button type="button" class="st" data-s="${k}" aria-label="${k} sticker" aria-pressed="${k===sticker}"><svg><use href="#i-${k}"/></svg></button>`).join(""));
+$("#papers").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;paper=b.dataset.p;document.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-pressed",x===b));preview()});
+$("#stickers").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;sticker=b.dataset.s;document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b));preview()});
+const cleanHandle=v=>(v||"").trim().replace(/^@+/,"").replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i,"").replace(/[^A-Za-z0-9_]/g,"").slice(0,15);
+try{const d=JSON.parse(localStorage.getItem("xmas.draft")||"{}");$("#nm").value=d.name||"";$("#hd").value=d.handle||"";if(d.paper in PAPERS)paper=d.paper;if(STICKERS.includes(d.sticker))sticker=d.sticker;
+  document.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.p===paper));document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===sticker))}catch(e){}
+
+function scrapHTML(s,{mine=false,fresh=false}={}){
+  const r=rng(s.id),rot=((r()*7)-3.5).toFixed(1),c=PAPERS[s.paper]||PAPERS.white,st=STICKERS.includes(s.sticker)?s.sticker:"star";
+  const h=cleanHandle(s.handle);
+  const who=esc(s.name||"Someone")+(h?` <a href="https://x.com/${h}" target="_blank" rel="noopener">@${h}</a>`:"");
+  return`<div class="sig${fresh?" new":""}" data-id="${esc(s.id)}"><svg class="ic" aria-hidden="true"><use href="#i-${st}"/></svg><div class="sh"><div class="scrap" style="--c:${c};--r:${rot}deg;${tearVars(s.id)}">
+    <p>${esc(s.body)}</p><div class="nm">${who}</div>
+    ${mine?`<button class="x" data-del="${esc(s.id)}" aria-label="Remove my scrap">×</button>`:""}</div></div></div>`}
+
+function preview(){
+  const n=$("#nm").value.trim(),b=$("#bd").value.trim();
+  $("#prev").innerHTML=scrapHTML({id:"preview",name:n||"Your name",handle:$("#hd").value,body:b||"Your line for the circle shows here, just like this.",paper,sticker});
+  $("#cnt").textContent=160-$("#bd").value.length;
+  try{localStorage.setItem("xmas.draft",JSON.stringify({name:$("#nm").value,handle:$("#hd").value,paper,sticker}))}catch(e){}
+}
+["#nm","#hd","#bd"].forEach(s=>$(s).addEventListener("input",preview));
+preview();
+
+/* storage: Supabase on the hosted site, the artifact's shared db inside Claude, otherwise read-only */
+let store=null,rows=[],me=null,lastFresh=null;
+const setState=t=>{$("#state").textContent=t};
+
+async function supabaseStore(C){
+  await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+  const c=window.supabase.createClient(C.supabaseUrl.replace(/\/$/,""),C.supabaseKey),T="xmas_signatures";
+  const sess=await c.auth.getSession();me=sess.data.session?.user?.id||null;
+  return{
+    async list(){const r=await c.from(T).select("id,author_id,name,handle,body,paper,sticker,created_at").order("created_at",{ascending:false}).limit(500);if(r.error)throw r.error;return r.data},
+    async add(s){if(!me){const r=await c.auth.signInAnonymously();if(r.error)throw r.error;me=r.data.user.id}
+      const r=await c.from(T).insert({name:s.name,handle:s.handle||null,body:s.body,paper:s.paper,sticker:s.sticker}).select().single();if(r.error)throw r.error;return r.data},
+    async remove(id){const r=await c.from(T).delete().eq("id",id);if(r.error)throw r.error}
+  }}
+async function claudeStore(){
+  const db=await window.claude.use("db"),user=await window.claude.use("user");if(!db)return null;
+  try{me=user?await user.id():null}catch(e){me=null}
+  const col=db.collection("signatures");
+  return{
+    async list(){const q=await col.get();return q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.created_at.localeCompare(a.created_at))},
+    async add(s){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8),row={...s,author_id:me,created_at:new Date().toISOString()};await col.doc(id).set(row);return{id,...row}},
+    async remove(id){await col.doc(id).delete()}
+  }}
+
+function paint(){
+  const mine=rows.filter(r=>me&&r.author_id===me);
+  $("#wall").innerHTML=rows.map(r=>scrapHTML(r,{mine:me&&r.author_id===me,fresh:r.id===lastFresh})).join("");
+  $("#empty").hidden=rows.length>0;
+  $("#tally").textContent=rows.length?(rows.length===1?"1 signature so far":rows.length+" signatures so far"):"";
+  lastFresh=null;
+}
+async function refresh(){if(!store)return;try{rows=await store.list();paint()}catch(e){if(!rows.length)setState("The card couldn't load the signatures. Try again in a moment.")}}
+
+$("#form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const s={name:$("#nm").value.trim().slice(0,40),handle:cleanHandle($("#hd").value),body:$("#bd").value.trim().slice(0,160),paper,sticker};
+  if(!s.name||!s.body){setState("Add your name and a line first.");return}
+  if(!store){setState("Signing opens on the shared card link.");return}
+  $("#go").disabled=true;setState("Gluing your scrap on…");
+  try{const row=await store.add(s);lastFresh=row.id;rows.unshift(row);paint();$("#bd").value="";preview();setState("You're on the card. Merry Christmas!");
+    document.querySelector(`[data-id="${CSS.escape(row.id)}"]`)?.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})}
+  catch(err){setState(/row-level|policy|violates/i.test(err?.message||"")?"That's a lot of scraps for one day. Come back tomorrow.":"That didn't stick. Check your connection and try again.")}
+  finally{$("#go").disabled=false}
+});
+$("#wall").addEventListener("click",async e=>{const b=e.target.closest("[data-del]");if(!b||!store)return;
+  b.disabled=true;try{await store.remove(b.dataset.del);rows=rows.filter(r=>r.id!==b.dataset.del);paint()}catch(err){b.disabled=false;setState("Couldn't remove that scrap. Try again.")}});
+
+(async()=>{
+  setState("");
+  const C=window.SHELF_CONFIG;
+  try{
+    if(C&&/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(C.supabaseUrl||"")&&C.supabaseKey)store=await supabaseStore(C);
+    else if(window.claude?.use)store=await claudeStore();
+  }catch(e){store=null}
+  if(!store){$("#empty").hidden=false;$("#empty").textContent="Signatures appear here on the shared card.";return}
+  await refresh();
+  setInterval(()=>{if(!document.hidden)refresh()},30000);
+})();
+}
+</script>
+</body>
+</html>

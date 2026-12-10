@@ -71,3 +71,34 @@ create policy "readers leave notes as themselves" on public.hellos for insert to
 drop policy if exists "writers and shelf owners remove notes" on public.hellos;
 create policy "writers and shelf owners remove notes" on public.hellos for delete to authenticated
   using (auth.uid() = author_id or auth.uid() = shelf_id);
+
+-- Christmas card (/xmas): anyone signs once they open the page, no shelf needed. Anyone may read the card.
+-- A signer writes under their own anonymous id, at most 5 scraps a day, and may remove their own.
+-- The site's owner removes anything else in the Supabase Table Editor.
+create table if not exists public.xmas_signatures (
+  id uuid primary key default gen_random_uuid(),
+  author_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  name text not null check (char_length(name) between 1 and 40),
+  handle text check (handle ~ '^[A-Za-z0-9_]{1,15}$'),
+  body text not null check (char_length(body) between 1 and 160),
+  paper text not null default 'yellow' check (paper in ('yellow','lime','pink','orange','lilac','white')),
+  sticker text not null default 'star' check (sticker in ('star','tree','gift','bauble','cane','flake')),
+  created_at timestamptz not null default now()
+);
+create index if not exists xmas_by_time on public.xmas_signatures (created_at desc);
+alter table public.xmas_signatures enable row level security;
+
+grant select on public.xmas_signatures to anon, authenticated;
+grant insert, delete on public.xmas_signatures to authenticated;
+
+drop policy if exists "the card is public" on public.xmas_signatures;
+create policy "the card is public" on public.xmas_signatures for select using (true);
+drop policy if exists "signers sign as themselves" on public.xmas_signatures;
+create policy "signers sign as themselves" on public.xmas_signatures for insert to authenticated
+  with check (
+    author_id = auth.uid()
+    and (select count(*) from public.xmas_signatures x where x.author_id = auth.uid() and x.created_at > now() - interval '1 day') < 5
+  );
+drop policy if exists "signers remove their own scrap" on public.xmas_signatures;
+create policy "signers remove their own scrap" on public.xmas_signatures for delete to authenticated
+  using (auth.uid() = author_id);
